@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fff5f7;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+        .floating-heart {
+            position: absolute;
+            color: #ff4d6d;
+            opacity: 0.6;
+            pointer-events: none;
+            animation: float 6s linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+        #no-button {
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            /* Ensure the button doesn't trigger default browser zoom/scroll on rapid taps */
+            touch-action: none; 
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 182, 193, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .hidden { display: none; }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Responsive interactive area */
+        #interactive-area {
+            position: relative;
+            min-height: 200px;
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            #interactive-area {
+                min-height: 300px;
+                gap: 4rem;
+            }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 md:p-12">
+
+    <!-- Background Hearts -->
+    <div id="heart-container"></div>
+
+    <!-- Main Large Card -->
+    <div id="main-card" class="glass-card max-w-5xl w-full p-8 md:p-20 rounded-[2rem] md:rounded-[3rem] shadow-[0_35px_60px_-15px_rgba(255,182,193,0.5)] text-center z-10 fade-in">
+        <div id="question-ui">
+            <div class="mb-6 md:mb-10">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-24 h-24 md:w-32 md:h-32 mx-auto text-pink-500 animate-pulse" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            
+            <h1 class="cursive text-5xl md:text-8xl text-pink-600 mb-6">Hey Gorgeous...</h1>
+            <p class="text-gray-600 text-lg md:text-2xl mb-8 md:mb-12 max-w-3xl mx-auto leading-relaxed px-4">
+                Every moment with you is a gift I cherish. You've captured my heart in ways I never thought possible.
+            </p>
+            <h2 class="text-2xl md:text-4xl font-bold text-gray-800 mb-8 md:mb-12">Will you be my Valentine?</h2>
+
+            <!-- Large Interactive Area -->
+            <div id="interactive-area">
+                <button id="yes-button" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-4 px-10 md:py-5 md:px-16 rounded-full text-xl md:text-2xl shadow-xl transform transition active:scale-90 z-30">
+                    Yes!
+                </button>
+                <button id="no-button" class="bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold py-4 px-10 md:py-5 md:px-16 rounded-full text-xl md:text-2xl shadow-md z-20">
+                    No
+                </button>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div id="success-ui" class="hidden fade-in py-8 md:py-12">
+            <div class="mb-8">
+                <div class="relative w-32 h-32 md:w-48 md:h-48 mx-auto">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-full h-full text-red-500 animate-bounce" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </div>
+            <h1 class="cursive text-6xl md:text-8xl text-pink-600 mb-6">I love you! ❤️</h1>
+            <div class="space-y-4 md:space-y-6 text-gray-700 text-xl md:text-3xl italic px-4">
+                <p>"You are my today and all of my tomorrows."</p>
+                <p class="font-bold pt-4 md:pt-8 text-pink-500">I can't wait to spend the day with you!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-button');
+        const yesBtn = document.getElementById('yes-button');
+        const questionUi = document.getElementById('question-ui');
+        const successUi = document.getElementById('success-ui');
+        const heartContainer = document.getElementById('heart-container');
+        const interactiveArea = document.getElementById('interactive-area');
+
+        // Create floating background hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            heartContainer.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 7000);
+        }
+
+        setInterval(createHeart, 350);
+
+        // Move the button within the container
+        const moveButton = () => {
+            const areaRect = interactiveArea.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // Calculate margins to keep it well within the container boundaries
+            const padding = 15;
+            const maxX = areaRect.width - btnRect.width - padding;
+            const maxY = areaRect.height - btnRect.height - padding;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+            noBtn.style.margin = '0';
+        };
+
+        // Event listeners for No button
+        noBtn.addEventListener('mouseover', moveButton);
+        
+        // Crucial for mobile: preventDefault stops the 'click' from firing after move
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); 
+            moveButton();
+        });
+
+        // Yes button click logic
+        yesBtn.addEventListener('click', () => {
+            questionUi.classList.add('hidden');
+            successUi.classList.remove('hidden');
+            
+            // Celebration confetti
+            const duration = 12 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 40, spread: 360, ticks: 100, zIndex: 100 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(function() {
+              const timeLeft = animationEnd - Date.now();
+              if (timeLeft <= 0) return clearInterval(interval);
+
+              const particleCount = 50 * (timeLeft / duration);
+              confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.4), y: Math.random() - 0.2 } });
+              confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.6, 0.9), y: Math.random() - 0.2 } });
+            }, 250);
+        });
+    </script>
+</body>
+</html>
